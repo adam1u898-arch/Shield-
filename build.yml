@@ -1,0 +1,21 @@
+name: build-apk
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p ~/.local/share/godot ~/.config out
+          cp -r /root/.local/share/godot/export_templates ~/.local/share/godot/
+          cp -r /root/.config/godot ~/.config/
+          unzip -o shield_v1.zip -d game
+          cp sounds/*.wav game/sounds/ 2>/dev/null || true
+          godot --headless --path game --import || true
+          godot --headless --path game --export-debug Android "$PWD/out/shield.apk"
+          test -s out/shield.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shield-apk
+          path: out/shield.apk
