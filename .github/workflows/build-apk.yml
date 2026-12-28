@@ -10,7 +10,7 @@ jobs:
           mkdir -p ~/.local/share/godot ~/.config out
           cp -r /root/.local/share/godot/export_templates ~/.local/share/godot/
           cp -r /root/.config/godot ~/.config/
-          unzip -o shield_v1.zip -d game
+          unzip -o shield_v1*.zip -d game
           cp sounds/*.wav game/sounds/ 2>/dev/null || true
           godot --headless --path game --import || true
           godot --headless --path game --export-debug Android "$PWD/out/shield.apk"
